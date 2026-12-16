@@ -1,0 +1,8 @@
+{
+  "name": "Second Brain AI",
+  "description": "A personal knowledge system that captures, connects, and evolves human thoughts using intelligent AI memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

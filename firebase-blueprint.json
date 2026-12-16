@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "Thought": {
+      "title": "Thought",
+      "description": "A single piece of knowledge or idea captured by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "content": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["idea", "learning", "link", "reflection"] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "aiInsights": { "type": "string" },
+        "aiPossibleUses": { "type": "string" },
+        "aiRisks": { "type": "string" },
+        "aiRelatedIdeas": { "type": "string" },
+        "isImportant": { "type": "boolean" },
+        "reminderDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "content", "createdAt"]
+    },
+    "Connection": {
+      "title": "Connection",
+      "description": "A link between two thoughts suggested by AI or established by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "strength": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sourceId", "targetId"]
+    },
+    "ThoughtHistory": {
+      "title": "ThoughtHistory",
+      "description": "Historical versions of a thought.",
+      "type": "object",
+      "properties": {
+        "thoughtId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["thoughtId", "content", "createdAt"]
+    },
+    "Notebook": {
+      "title": "Notebook",
+      "description": "A notebook containing pages of writing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "coverImageUrl": { "type": "string" },
+        "color": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "NotebookPage": {
+      "title": "NotebookPage",
+      "description": "A single page inside a notebook.",
+      "type": "object",
+      "properties": {
+        "notebookId": { "type": "string" },
+        "userId": { "type": "string" },
+        "pageNumber": { "type": "number" },
+        "content": { "type": "string" },
+        "stickyNote": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["notebookId", "userId", "pageNumber", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "thoughts/{thoughtId}": {
+      "schema": "Thought",
+      "description": "The main collection of thoughts."
+    },
+    "connections/{connectionId}": {
+      "schema": "Connection",
+      "description": "Graph connections between thoughts."
+    },
+    "history/{historyId}": {
+      "schema": "ThoughtHistory",
+      "description": "Changes to thoughts over time."
+    },
+    "notebooks/{notebookId}": {
+      "schema": "Notebook",
+      "description": "The notebooks collection."
+    },
+    "notebooks/{notebookId}/pages/{pageId}": {
+      "schema": "NotebookPage",
+      "description": "The pages inside a notebook."
+    }
+  }
+}

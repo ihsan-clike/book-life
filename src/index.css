@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Shadows+Into+Light&family=Architects+Daughter&family=Indie+Flower&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Shadows Into Light", cursive;
+  --font-hand-sketch: "Architects Daughter", cursive;
+  --font-hand-journal: "Indie Flower", cursive;
+  --font-serif-vintage: "Lora", serif;
+  --font-serif-playfair: "Playfair Display", serif;
+  --font-mono-space: "Space Mono", monospace;
+  --font-crimson: "Crimson Pro", serif;
+
+  --color-paper-light: #ffffff;
+  --color-paper-pink: #fff6f8;
+  --color-paper-blue: #f5f9ff;
+  --color-paper-green: #f4fbf7;
+  --color-paper-sepia: #faf5ec;
+  --color-paper-lines: #e6e4de;
+
+  --color-ink-black: #141518;
+  --color-ink-blue: #0071e3;
+  --color-ink-red: #dc2626;
+  --color-ink-pink: #6b2c5c;
+  --color-ink-sepia: #5a3e1e;
+  --color-ink-green: #166534;
+
+  --shadow-notebook: 0 4px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+@layer base {
+  body {
+    @apply bg-[#eef1f6] text-[#141518] dark:bg-[#090b10] dark:text-[#f5f6fa] antialiased selection:bg-[#0071e3]/20 selection:text-[#0071e3] dark:selection:bg-[#0a84ff]/25 dark:selection:text-[#60a5fa];
+  }
+}
+
+/* Atmospheric backdrop so Apple Liquid Glass refracts natural depth */
+.apple-canvas {
+  background-color: #eef1f6;
+  background-image:
+    radial-gradient(at 14% 12%, rgba(0, 113, 227, 0.08) 0px, transparent 50%),
+    radial-gradient(at 86% 18%, rgba(140, 122, 255, 0.07) 0px, transparent 48%),
+    radial-gradient(at 50% 92%, rgba(56, 189, 248, 0.06) 0px, transparent 52%);
+}
+
+.dark .apple-canvas {
+  background-color: #090b10;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(10, 132, 255, 0.12) 0px, transparent 48%),
+    radial-gradient(at 85% 15%, rgba(139, 92, 246, 0.09) 0px, transparent 46%),
+    radial-gradient(at 50% 95%, rgba(30, 58, 138, 0.11) 0px, transparent 55%);
+}
+
+/* Apple macOS Frosted Glass Surfaces */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .apple-glass {
+  background: rgba(22, 25, 34, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.apple-glass-card {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    0 4px 20px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .apple-glass-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.apple-glass-subtle {
+  background: rgba(15, 23, 42, 0.035);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dark .apple-glass-subtle {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.apple-btn-primary {
+  background: linear-gradient(180deg, #1b82f2 0%, #0071e3 100%);
+  color: #ffffff;
+  box-shadow:
+    0 2px 10px rgba(0, 113, 227, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+
+.apple-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 4px 14px rgba(0, 113, 227, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.apple-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.dream-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  box-shadow: 0 20px 45px -15px rgba(244, 114, 182, 0.22);
+}
+
+.ink-writing-pink { color: #5a284e; }
+.ink-writing-blue { color: #1d3a6e; }
+.ink-writing-green { color: #14532d; }
+.ink-writing-sepia { color: #4d3419; }
+
+.paper-texture {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+}
+
+.dark .paper-texture {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.notebook-inner {
+  position: relative;
+  box-shadow: var(--shadow-notebook);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
